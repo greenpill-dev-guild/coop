@@ -12,8 +12,15 @@ case "${1:-}" in
     set -- -c 'model_reasoning_effort="high"' \
       --sandbox workspace-write --ask-for-approval on-request "$@"
     ;;
+  review|research|triage)
+    effort=high
+    if [ "$1" = triage ]; then effort=low; fi
+    shift
+    set -- -c "model_reasoning_effort=\"$effort\"" \
+      --sandbox read-only --ask-for-approval on-request "$@"
+    ;;
   *)
-    echo "Usage: ./.codex/run-profile quick|migrate [codex arguments...]" >&2
+    echo "Usage: ./.codex/run-profile quick|migrate|review|research|triage [codex arguments...]" >&2
     exit 2
     ;;
 esac
