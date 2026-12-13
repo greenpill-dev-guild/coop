@@ -1,8 +1,7 @@
 # Codex project configuration for Coop
 # See also: AGENTS.md (shared instructions), .claude/ (Claude Code config)
 
-# Model defaults
-model = "gpt-5.5"
+# Inherit the user's model. Both Coop presets also accept an explicit --model.
 
 # Sandbox: keep work inside the repo by default; approval covers anything broader.
 sandbox_mode = "workspace-write"
@@ -27,9 +26,8 @@ model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 approval_policy = "on-request"
 
-[profiles.quick]
-model = "gpt-4.1-mini"
-model_reasoning_effort = "low"
+# Run ./.codex/run-profile quick or ./.codex/run-profile migrate from Coop.
+# Codex --profile reads user-level overlays, so these presets pass per-session flags.
 
 [profiles.research]
 model = "gpt-5.4"
@@ -41,10 +39,4 @@ approval_policy = "on-request"
 model = "gpt-4.1-mini"
 model_reasoning_effort = "low"
 sandbox_mode = "read-only"
-approval_policy = "on-request"
-
-[profiles.migrate]
-model = "gpt-5.4"
-model_reasoning_effort = "high"
-sandbox_mode = "workspace-write"
 approval_policy = "on-request"

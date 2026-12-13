@@ -15,7 +15,6 @@ effort: max
 skills:
   - testing
   - react
-  - error-handling-patterns
 maxTurns: 50
 hooks:
   PostToolUse:
@@ -60,6 +59,8 @@ GATHER → PLAN → TEST → IMPLEMENT → VERIFY
   split the work.
 
 ## Coop-Specific Rules
+
+For recovery, retries and error boundaries, read `.claude/skills/react/error-handling.md`.
 
 - Shared modules in `@coop/shared` — extension/app have views and runtime only
 - Import from `@coop/shared` barrel only — never deep module paths

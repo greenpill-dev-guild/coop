@@ -2,7 +2,7 @@
 
 Repository instructions for AI coding agents. Tool-specific config lives in `.claude/` (Claude Code) and `.codex/` (Codex). This file is the shared source of truth.
 
-For full details, see [`CLAUDE.md`](./CLAUDE.md).
+For command modes and on-demand references see the [coding skill index](.claude/skills/index.md).
 
 ## Commands
 
@@ -42,7 +42,7 @@ Coop captures scattered knowledge (browser tabs, audio, photos, files, links), r
 ### Product Loop
 
 1. **Capture**: Browser tabs (extension) + audio, photos, files, links (companion PWA)
-2. **Refine**: In-browser agent with 16-skill pipeline (WebGPU/WASM, no cloud)
+2. **Refine**: In-browser agent with runtime skills in `packages/extension/src/skills/` (WebGPU/WASM, no cloud)
 3. **Review**: Members review candidates and drafts in the popup and Chickens before anything becomes shared
 4. **Share**: Publish to a coop (Safe multisig on Arbitrum, local-first sync via Yjs with y-webrtc peers and y-websocket document sync, archived to Filecoin via Storacha when requested)
 
@@ -53,6 +53,10 @@ Coop captures scattered knowledge (browser tabs, audio, photos, files, links), r
 - `Coops` -- shared coop state, archive, and proof
 - `Roost` -- Green Goods member workspace
 - `Nest` -- members, operator controls, and settings
+
+### Product language
+
+Loose Chickens are captured tabs. The Roost is the human review step in product language. The sidepanel tab named Roost serves the Green Goods member workspace. Use Coop Feed for the shared feed, Launching the Coop for creation and Rooster Call for the success sound.
 
 ### Key Principles
 
@@ -86,6 +90,8 @@ Repo sidecars outside the four runtime packages:
 - Internal deps use `workspace:*` (never `workspace:^`)
 - All env vars require `VITE_` prefix for frontend access
 - Env vars are baked at build time -- rebuild after `.env.local` changes
+- Preserve React Compiler and the extension build configuration unless explicitly asked. Review `packages/app/vite.config.ts` and `packages/extension/wxt.config.ts` before changing resolution.
+- Keep package-specific dependencies in the owning workspace. Regenerate `bun.lock` only during an authorized install.
 - Pin exact versions: viem, permissionless, react, dexie, yjs
 - Use ranges for dev deps: vitest `^`, typescript `~`, @types/* `^`
 - Surface all errors to the user -- never swallow errors
@@ -169,7 +175,19 @@ Single `.env.local` at root. Essential vars:
 - `VITE_COOP_SIGNALING_URLS`: Comma-separated (default: `wss://api.coop.town`)
 - `VITE_COOP_RECEIVER_APP_URL`: Receiver PWA URL (default: `http://127.0.0.1:3001`)
 
-Full reference: `docs/builder/environment.md`
+Full reference: `docs/builder/environment.md`. The development coordinator supplies the extension’s receiver URL and both local and production signaling endpoints. Check the running target before browser QA.
+
+## Scope and handoff
+
+A question, plan, investigation or audit stays read-only. Report findings in chat. Wait for explicit authority to change files, post comments, publish, create tracker records or deploy. Preserve existing work and confirm the scope of destructive changes. Delegate only when authorized and give each agent an explicit scope and write boundary.
+
+### Post-Agent Regression Review
+
+Before committing parallel agent output, compare each changed path with its owner, review overlaps and check for regressions. Run `bun run validate quick` at minimum, or `bun run validate smoke` across packages. Run `bun run test`, compare counts with the baseline and summarize changes and remaining failures. Follow the [review workflow](.claude/skills/review/SKILL.md) in `post_agent` mode.
+
+### Session continuity
+
+Before compaction or a long handoff, record the task, progress, paths changed, verification tier, test results, next action and blockers. Keep the handoff in chat during read-only work. Use `session-state.md` only when session files are authorized. Check existing notes before writing and clean up only temporary artifacts you created.
 
 ## Git Workflow
 
@@ -202,6 +220,8 @@ Canonical feature-pack layout:
     qa-report.md
 ```
 
+Use `status.json` for lane ownership, state, dependencies and branch triggers. Start from `.plans/templates/status.json`.
+
 Lane ownership:
 
 - Claude: `ui` and `qa` pass 2
@@ -230,9 +250,26 @@ Automation entrypoints:
 
 **Validation before committing**: `bun format && bun lint && bun run test && bun run build`
 
+## Rules and their enforcers
+
+| Rule | Enforcer | Evidence |
+| --- | --- | --- |
+| Use Vitest for workspace tests. | Shared local command guard and the Unit Coverage job | `.agents/policy.json` and `.github/workflows/ci.yml` |
+| Use shared public entry points and keep domain behavior out of views. | Import checker for disallowed subpaths, plus architecture review for misplaced behavior | `bun run check:agentic-flow` is advisory by default |
+| Reject expired pairings, altered captures and invalid relay acknowledgements. | Receiver module tests | `packages/shared/src/modules/receiver/__tests__/` covers pairing, capture and relay |
+| Keep product runtime skills separate from coding guidance. | Coding skill registry test and a local notice on product skill edits | `scripts/__tests__/coding-skills.test.ts` and `.agents/policy.json` |
+| Keep credentials in the root environment and local analysis private until an authorized share. | Shared secret guards cover supported file operations. Reviewers verify storage, sync and publication boundaries. | `.claude/rules/sync-and-storage.md` and the affected runtime handler |
+| Keep live operations separate from mock evidence. | Local command guards flag live validation and registry broadcasts. Reviewers check the selected modes and target. | `scripts/validate.ts` and `scripts/deploy-registry.ts` |
+
+### Pull request proof
+
+For `main`, record the highest matching tier in [the local merge policy](.agents/merge-policy.json). Treat privacy, authentication and signing changes as critical regardless of path. Check the four listed jobs at the current head, plus Supply Chain Guardrails when selected by path. Report extension and app evidence separately. A successful CI run after a push to `main` can publish a builder prerelease. API changes can trigger the Fly.io workflow.
+
+Use squash for an authorized merge. Keep auto-merge and branch deletion off. [CODEOWNERS](.github/CODEOWNERS) routes review. The tier and proof expectations are local policy, separate from GitHub’s active rules. [Repository guard rules](.agents/policy.json) require the shared local hooks. A notice does not block an edit.
+
 ## Domain Knowledge
 
-Read the relevant skill file before working in that area:
+Read the [coding skill index](.claude/skills/index.md) for the right workflow. Edit the canonical files in `.claude/skills/`. Codex uses the same files through `.agents/skills`. Product runtime skills remain in `packages/extension/src/skills/`.
 
 | Domain | Skill File |
 |--------|-----------|
@@ -242,7 +279,7 @@ Read the relevant skill file before working in that area:
 | Web3 (Safe, ERC-4337, passkeys) | `.claude/skills/web3/SKILL.md` |
 | Security (XSS, keys, MV3 APIs) | `.claude/skills/security/SKILL.md` |
 | Data layer (Dexie, Yjs, CRDTs) | `.claude/skills/data-layer/SKILL.md` |
-| Error handling patterns | `.claude/skills/error-handling-patterns/SKILL.md` |
+| Error handling patterns | `.claude/skills/react/error-handling.md` |
 | UI/Accessibility (WCAG 2.1 AA) | `.claude/skills/ui-compliance/SKILL.md` |
 | Architecture (Clean, Hexagonal, DDD) | `.claude/skills/architecture/SKILL.md` |
 | Performance (bundle, profiling) | `.claude/skills/performance/SKILL.md` |

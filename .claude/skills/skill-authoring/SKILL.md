@@ -121,7 +121,7 @@ If the skill changes command or validation guidance, verify the referenced comma
 
 - Skills should point at repo truth, not duplicate large sections from `AGENTS.md` or `CLAUDE.md`.
 - Use sub-files for deep references instead of making one top-level skill enormous.
-- Archive stale skills by moving them under `.claude/skills/_archived/` and recording the replacement in `skills.json`.
+- When a retirement is authorized, preserve the old text as `.claude/skills/_archived/<name>/reference.md` with archived status. Record its replacement in `skills.json`. Keep a single active `SKILL.md` per workflow. Put alternate modes in `commands.json` aliases.
 - If a skill includes code examples, keep them aligned with this repo's actual stack.
 - If a skill names an external tool or plugin, state the fallback when that tool is unavailable.
 - If a skill changes behavior for code review, planning, or agent output, update `output-contracts.md` or explain why it does not apply.

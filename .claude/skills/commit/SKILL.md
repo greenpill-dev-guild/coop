@@ -1,15 +1,21 @@
 ---
 name: commit
-description: Organize and commit changes into logical thematic groups following conventional commit format. Use when the user says 'commit this', has many uncommitted changes, or wants to create well-structured commits.
+description: Organize and commit changes into logical thematic groups following conventional commit format. Use for an explicit local commit request or for a read-only grouping proposal.
 disable-model-invocation: true
 argument-hint: "[--all | --staged | message]"
 user-invocable: true
 allowed-tools: Bash, Read, Glob, Grep
+version: "1.0.0"
+status: active
+packages: ["all"]
+dependencies: []
+last_updated: "2026-12-13"
+last_verified: "2026-12-13"
 ---
 
 # Commit Skill
 
-Organizes uncommitted changes into logical, well-structured conventional commits.
+Commit only changes you own within the approved scope. A grouping proposal stays read-only. Preserve other sessions’ files and index entries. Stop before committing if unrelated staged content would enter the commit.
 
 ## Workflow
 
@@ -51,22 +57,21 @@ Proposed commits (in order):
 Proceed? [y/n/edit]
 ```
 
-**Wait for user approval before creating any commits.**
+Confirm any grouping that exceeds the approved scope. Do not ask again for an already approved grouping.
 
 ### Phase 3: Pre-commit Validation
 
 Before each commit:
 1. Stage only the files for that commit (`git add <specific files>`)
-2. Run `bun format` on staged files
-3. Run `bun lint` to check for issues
-4. If lint fails, fix and re-stage
+2. Run the pre-commit checks in `AGENTS.md`. In a shared checkout, use the installed Biome formatter in check mode on the exact paths. The root format script writes across the workspace.
+3. Resolve failures only within the authorized scope. Inspect `git diff --cached` and `git diff --cached --check` before committing.
 
 ### Phase 4: Create Commits
 
 For each approved group:
 1. `git add <files>`
 2. `git commit -m "type(scope): description"` using conventional commit format
-3. Verify commit succeeded
+3. Verify the commit tree and remaining status. Stop after the local commit unless publication was separately authorized.
 
 ### Phase 5: Summary
 
@@ -90,8 +95,8 @@ Optional body with context if the change is non-obvious.
 
 ## Modes
 
-- `--all`: Include all changes (staged + unstaged + untracked)
-- `--staged`: Only commit what's already staged
+- `--all` includes all approved task changes you own. Name each path explicitly. Never expand to unrelated staged, unstaged or untracked work.
+- `--staged` covers only staged changes you own. Verify the entire index first.
 - No flag: Interactive — show all changes, let user pick
 
 ## Safety Rules
@@ -100,5 +105,5 @@ Optional body with context if the change is non-obvious.
 - Never force-push
 - Never amend commits without asking
 - Never commit `.env`, `.env.local`, or credential files
-- Always present grouping for approval before committing
+- Use the approved grouping and the active tool’s attribution rules.
 - If changes span shared + downstream, commit shared first

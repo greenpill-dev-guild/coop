@@ -261,6 +261,6 @@ if (onchainMode === "mock") {
 
 ## Related Skills
 
-- `error-handling-patterns` -- Error categorization and user messages
+- [Error handling](../react/error-handling.md) -- Error categorization and user messages
 - `react` -- State management for transaction UI
 - `data-layer` -- Local persistence for transaction state

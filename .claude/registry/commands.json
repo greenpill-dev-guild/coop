@@ -1,6 +1,18 @@
 {
   "source": ".claude/skills/*/SKILL.md",
-  "canonical_commands": ["plan", "debug", "review", "audit", "monitor"],
+  "canonical_commands": [
+    "plan",
+    "debug",
+    "review",
+    "audit",
+    "monitor",
+    "status",
+    "architecture",
+    "principles",
+    "commit",
+    "skill-authoring",
+    "browser-verification"
+  ],
   "commands": [
     {
       "name": "plan",
@@ -13,23 +25,23 @@
     {
       "name": "debug",
       "status": "active",
-      "default_mode": "interactive",
+      "default_mode": "report_only",
       "intent": "Root cause investigation and systematic debugging",
       "entry_file": ".claude/skills/debug/SKILL.md",
-      "owned_skills": ["debug", "tdd-bugfix"]
+      "owned_skills": ["debug"]
     },
     {
       "name": "review",
       "status": "active",
-      "default_mode": "interactive",
+      "default_mode": "report_only",
       "intent": "6-pass systematic code review with structured findings",
       "entry_file": ".claude/skills/review/SKILL.md",
-      "owned_skills": ["review", "autonomous-review", "cross-package-verify"]
+      "owned_skills": ["review"]
     },
     {
       "name": "audit",
       "status": "active",
-      "default_mode": "interactive",
+      "default_mode": "report_only",
       "intent": "Dead code detection and architectural anti-pattern analysis",
       "entry_file": ".claude/skills/audit/SKILL.md",
       "owned_skills": ["audit"]
@@ -37,10 +49,58 @@
     {
       "name": "monitor",
       "status": "active",
-      "default_mode": "interactive",
-      "intent": "Quality gate and regression monitor — one-shot or continuous with /loop",
+      "default_mode": "verify_only",
+      "intent": "Run a one-shot check or monitor an authorized loop",
       "entry_file": ".claude/skills/monitor/SKILL.md",
       "owned_skills": ["monitor"]
+    },
+    {
+      "name": "status",
+      "status": "active",
+      "default_mode": "report_only",
+      "intent": "Summarize project health, activity and next priorities",
+      "entry_file": ".claude/skills/status/SKILL.md",
+      "owned_skills": ["status"]
+    },
+    {
+      "name": "architecture",
+      "status": "active",
+      "default_mode": "report_only",
+      "intent": "Map ownership, boundaries and dependencies",
+      "entry_file": ".claude/skills/architecture/SKILL.md",
+      "owned_skills": ["architecture"]
+    },
+    {
+      "name": "principles",
+      "status": "active",
+      "default_mode": "report_only",
+      "intent": "Assess design tradeoffs and data consistency",
+      "entry_file": ".claude/skills/principles/SKILL.md",
+      "owned_skills": ["principles"]
+    },
+    {
+      "name": "commit",
+      "status": "active",
+      "default_mode": "interactive",
+      "intent": "Group and verify explicitly approved local commits",
+      "entry_file": ".claude/skills/commit/SKILL.md",
+      "owned_skills": ["commit"]
+    },
+    {
+      "name": "skill-authoring",
+      "status": "active",
+      "default_mode": "interactive",
+      "intent": "Maintain the coding skills and their registry",
+      "entry_file": ".claude/skills/skill-authoring/SKILL.md",
+      "owned_skills": ["skill-authoring"]
+    },
+    {
+      "name": "browser-verification",
+      "status": "active",
+      "default_mode": "verify_only",
+      "intent": "Verify a rendered surface under the repository browser policy",
+      "entry_file": ".claude/skills/browser-verification/SKILL.md",
+      "owned_skills": ["browser-verification"]
     }
   ],
   "aliases": {
@@ -49,6 +109,8 @@
     "tdd bugfix": "/debug --mode tdd_bugfix",
     "guard": "/monitor",
     "watch-tests": "/monitor --tests",
-    "watch-build": "/monitor --build"
+    "watch-build": "/monitor --build",
+    "tdd-bugfix": "/debug --mode tdd_bugfix",
+    "autonomous-review": "/review --mode apply_fixes"
   }
 }

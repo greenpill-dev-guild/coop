@@ -44,7 +44,7 @@ Use `bun run plans queue --agent codex` when you only need the raw queue listing
 Read these skill files when relevant:
 - Testing patterns: `.claude/skills/testing/SKILL.md`
 - React patterns: `.claude/skills/react/SKILL.md`
-- Error handling: `.claude/skills/error-handling-patterns/SKILL.md`
+- Error handling: `.claude/skills/react/error-handling.md`
 
 ## Coop Rules
 

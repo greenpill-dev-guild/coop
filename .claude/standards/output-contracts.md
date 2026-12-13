@@ -25,7 +25,7 @@ Additional rule:
 
 ## Ordered Output Templates
 
-### Review Surfaces (`review`, `code-reviewer`, `autonomous-review`, `cross-package-verify`)
+### Review surfaces (`review`, its `apply_fixes` and `verify_only` modes, and `code-reviewer`)
 
 Required section order:
 1. `Summary`

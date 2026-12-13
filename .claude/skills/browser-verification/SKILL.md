@@ -27,25 +27,22 @@ This skill does not replace tests. It catches the things static checks miss: bla
 | Popup or sidepanel behavior changed | Verify extension surface at realistic dimensions |
 | CSS, token, layout, or animation changed | Capture screenshot proof and inspect console |
 | Receiver/PWA flow changed | Verify app route and responsive state |
-| Visual QA requested | Use Playwright or browser automation and report proof limits |
+| Visual QA requested | Follow the repository browser policy and report proof limits |
 
 ## Tool Selection
 
-| Tool | Use For | Proof Limits |
-|------|---------|--------------|
-| Codex Browser / Browser Use | Local app routes, receiver PWA preview routes, docs, public pages without sign-in, screenshots, and responsive checks. | Cannot load unpacked extension UI, signed-in Chrome state, browser extensions, or OS prompts. |
-| Playwright | Repeatable checks for Browser-covered flows, layout invariants, routing, and regression gates. | Does not replace real extension-card, toolbar popup grant, installed PWA, or permission-prompt evidence. |
-| Codex Chrome extension | Signed-in Chrome/profile state and browser tasks that need the user's real Chrome context. | Prefer Browser for unauthenticated localhost routes. |
-| Computer Use / real headed Chromium | Unpacked extension popup/sidepanel, extension-card errors, `activeTab`, screenshot capture, installed PWA behavior, OS/browser prompts, and cross-app GUI flows. | Keep tasks narrow and record app/browser/profile because it can affect state outside the repo. |
+For local QA follow [AGENTS.md](../../../AGENTS.md#agentic-modern-web-standard). Prefer an isolated, non-default Brave profile for walkthroughs. Use a compatible Chrome or Chromium setup for repeatable Playwright and extension tests. Verify browser state and permissions before reporting coverage.
+
+Playwright and visual suites supply separate clean-room evidence. Preserve explicit limits for popup grants, installed PWA behavior, extension permissions and OS prompts. Never claim an authenticated walkthrough from a build or a screenshot suite.
 
 ## Scope Selection
 
 | Surface | Start Command | Primary Checks |
 |---------|---------------|----------------|
-| App / receiver PWA | `bun dev:app` | Routes render, responsive layout, console clean |
+| App / receiver PWA | `bun run dev:app` | Routes render, responsive layout, console clean |
 | Extension build | `cd packages/extension && bun run build` | MV3 output exists, no build/runtime errors |
-| Extension dev | `bun dev:extension` | Popup/sidepanel render in Chromium |
-| API-backed flows | `bun dev:api` | Pairing, sync, receiver handoff |
+| Extension dev | `bun run dev:extension` | Check the built popup and sidepanel in the selected test profile |
+| API-backed flows | `bun run dev:api` | Pairing, sync, receiver handoff |
 | Docs | `bun run docs:dev` | Docs route renders under Node 22/mise |
 
 Prefer the smallest surface that proves the change. Use full E2E only when the user path crosses surfaces.
@@ -68,15 +65,15 @@ If the changed file is shared styling or a shared UI contract, verify at least o
 
 ### 2. Run the Right Local Target
 
-Use the lightest target first:
+Reuse an approved running target first. When setup is authorized, choose the relevant command from the repository root.
 
 ```bash
-cd packages/extension && bun run build
-bun dev:app
-bun dev:api
+(cd packages/extension && bun run build)
+bun run dev:app
+bun run dev:api
 ```
 
-For automated coverage:
+For separate CI or clean-room coverage, select the applicable suite.
 
 ```bash
 bun run test:visual
@@ -87,7 +84,7 @@ bun run test:e2e:app
 
 ### 3. Inspect the Browser
 
-Use available browser automation or manual Chrome inspection to verify:
+Inspect the affected surface in the selected browser and profile. Verify the following.
 
 - The target route or extension surface is not blank.
 - Console has no new errors.
@@ -106,8 +103,8 @@ Report proof in the final or handoff:
 ```markdown
 ### Browser Verification
 - Surface: popup / sidepanel / app / docs
-- Tool: Browser / Playwright / Chrome / Computer Use / manual headed browser
-- Target: http://127.0.0.1:3001/... or extension dev window
+- Tool: Browser, profile and session type or separate CI run
+- Target: <observed review URL or extension surface>
 - Checks: rendered, primary action, console, responsive width
 - Evidence: screenshot path or Playwright command
 - Limits: anything not covered

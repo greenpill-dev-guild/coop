@@ -13,7 +13,13 @@
       "status": "active",
       "listed_in_index": true,
       "default_mode": "interactive",
-      "triggers": ["/debug", "debug this", "investigate this bug"],
+      "triggers": [
+        "/debug",
+        "debug this",
+        "investigate this bug",
+        "bugfix with TDD",
+        "test-first fix"
+      ],
       "dependencies": []
     },
     {
@@ -21,7 +27,14 @@
       "status": "active",
       "listed_in_index": true,
       "default_mode": "interactive",
-      "triggers": ["/review", "review this PR", "code review"],
+      "triggers": [
+        "/review",
+        "review this PR",
+        "code review",
+        "review and fix",
+        "verify whole repo",
+        "cross-package check"
+      ],
       "dependencies": []
     },
     {
@@ -30,7 +43,7 @@
       "listed_in_index": true,
       "default_mode": "interactive",
       "triggers": ["/audit", "audit the codebase", "health check"],
-      "dependencies": []
+      "dependencies": ["review"]
     },
     {
       "name": "monitor",
@@ -41,28 +54,28 @@
       "dependencies": []
     },
     {
-      "name": "autonomous-review",
+      "name": "status",
       "status": "active",
       "listed_in_index": true,
       "default_mode": "interactive",
-      "triggers": ["review and fix", "auto-fix"],
-      "dependencies": ["review", "testing"]
+      "triggers": ["/status", "morning briefing", "pipeline snapshot"],
+      "dependencies": []
     },
     {
-      "name": "cross-package-verify",
+      "name": "principles",
       "status": "active",
       "listed_in_index": true,
       "default_mode": "interactive",
-      "triggers": ["verify whole repo", "cross-package check"],
-      "dependencies": ["review"]
+      "triggers": ["/principles", "principles audit", "design tradeoffs"],
+      "dependencies": ["audit", "architecture"]
     },
     {
-      "name": "tdd-bugfix",
+      "name": "design",
       "status": "active",
       "listed_in_index": true,
-      "default_mode": "interactive",
-      "triggers": ["bugfix with TDD", "test-first fix"],
-      "dependencies": ["debug", "testing"]
+      "default_mode": "passive",
+      "triggers": ["design direction", "visual design", "interaction design", "Vellum"],
+      "dependencies": ["ui-compliance"]
     },
     {
       "name": "commit",
@@ -92,7 +105,7 @@
         "rendered proof",
         "screenshot evidence"
       ],
-      "dependencies": ["testing", "ui-compliance"]
+      "dependencies": ["ui-compliance", "testing"]
     },
     {
       "name": "skill-authoring",
@@ -125,6 +138,7 @@
       "default_mode": "passive",
       "triggers": ["error handling", "try/catch", "error boundary"],
       "dependencies": [],
+      "archive": "_archived/error-handling-patterns/reference.md",
       "consolidated_into": "react/error-handling.md"
     },
     {
@@ -187,6 +201,7 @@
     "guard": "monitor",
     "watch-tests": "monitor",
     "watch-build": "monitor",
+    "error-handling-patterns": "react",
     "error-handling": "react",
     "error-boundary": "react",
     "retry": "react",
@@ -204,6 +219,7 @@
     "lighthouse": "performance",
     "profiler": "performance",
     "memory-leak": "performance",
+    "frontend-design": "design",
     "a11y": "ui-compliance",
     "wcag": "ui-compliance",
     "responsive": "ui-compliance",
