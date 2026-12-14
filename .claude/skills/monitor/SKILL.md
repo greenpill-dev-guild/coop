@@ -5,6 +5,12 @@ disable-model-invocation: true
 argument-hint: "[--tests|--build|--fix] [package-filter] [duration|count]"
 user-invocable: true
 allowed-tools: Bash, Read, Glob, Grep
+version: "1.0.0"
+status: active
+packages: ["all"]
+dependencies: []
+last_updated: "2026-12-13"
+last_verified: "2026-12-13"
 model: opus
 ---
 
@@ -51,10 +57,10 @@ DELTA (computed):
 
 ### Run 1 — Establish Baseline
 
-1. If `--fix`: run `bun format` and `bun lint --fix` first
+1. Use `--fix` only on explicitly approved paths. Run the installed Biome formatter and linter with `--write` on those paths only.
 2. Run applicable checks (all by default, scoped by flag):
-   - `bun format --check 2>&1`
-   - `bun lint 2>&1`
+   - `bun run biome format . 2>&1`
+   - `bun run lint 2>&1`
    - `bun run test 2>&1` (NEVER `bun test`) — parse per-test pass/fail identity
    - `bun run build 2>&1` — parse per-package success/failure and error fingerprints
 3. Record as baseline

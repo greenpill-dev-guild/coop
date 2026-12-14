@@ -405,7 +405,7 @@ What data layer work?
 ## Related Skills
 
 - `web3` -- Safe operations that produce onchain state
-- `error-handling-patterns` -- Categorizing sync failures
+- [Error handling](../react/error-handling.md) -- Categorizing sync failures
 - `react` -- State management for offline indicators
 - `testing` -- Mock patterns for Dexie/Yjs in Vitest
 - `performance` -- Storage performance and memory management

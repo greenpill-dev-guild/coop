@@ -324,5 +324,5 @@ const rowVirtualizer = useVirtualizer({
 
 ## Related Skills
 
-- `frontend-design` — Visual design patterns that must meet compliance standards
+- [Design](../design/SKILL.md) for visual patterns and the compliance checklist.
 - `react` — React patterns for accessible component composition

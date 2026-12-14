@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "commands": [
+    {
+      "id": "manual-merge",
+      "pattern": "^gh pr merge( [^ ]+)* --(admin|auto)(=true)?( |$)",
+      "action": "block",
+      "message": "Do not bypass checks or enable auto-merge. Verify proof for the reviewed head and merge only when authorized."
+    },
+    {
+      "id": "vitest-runner",
+      "pattern": "^bun( --cwd [^ ]+)? test( |$)",
+      "action": "block",
+      "message": "Use bun run test in the owning package. Bare bun test skips the Vitest configuration."
+    },
+    {
+      "id": "production-deploy",
+      "pattern": "^(fly(ctl)? deploy|vercel( [^ ]+)* --prod)( |$)",
+      "action": "ask",
+      "message": "Confirm the deployment target and obtain explicit release authorization. Use a local build for verification."
+    },
+    {
+      "id": "registry-broadcast",
+      "pattern": "^(bun (--no-env-file )?(run )?(deploy:registry|(\\./)?scripts/deploy-registry\\.ts)|forge (create|script))( [^ ]+)* --broadcast( |$)",
+      "action": "ask",
+      "message": "Confirm the network and obtain authorization before broadcasting. Review the plan with bun run deploy:registry without --broadcast."
+    },
+    {
+      "id": "live-probe",
+      "pattern": "^bun (--no-env-file )?(run )?(probe:(onchain|session-key|archive)-live|(\\./)?scripts/probe-(onchain|session-key|archive)-live\\.ts)( |$)",
+      "action": "ask",
+      "message": "This probe can deploy a Safe, sign an operation or issue an archive delegation. Confirm authorization and the target first."
+    },
+    {
+      "id": "live-rails",
+      "pattern": "^bun (--no-env-file )?(run )?(?!validate:list( |$))(?!.* (--dry-run|list)( |$))(validate(:| )|(\\./)?scripts/validate\\.ts )([^ ]+ )*(production-live-readiness|operator-live|local-live-sepolia|arbitrum-safe-live|archive-live|session-key-live|probe:(onchain|session-key|archive)-live)( |$)",
+      "action": "ask",
+      "message": "Confirm permission and the live target. Preview the suites with bun run validate --dry-run and the requested suite names."
+    }
+  ],
+  "paths": [
+    {
+      "id": "policy-review",
+      "glob": ".agents/*.json",
+      "action": "notice",
+      "message": "Review the guard or merge policy diff, including blocked and allowed examples. Keep CODEOWNERS aligned with the tiers."
+    },
+    {
+      "id": "ownership-review",
+      "glob": ".github/CODEOWNERS",
+      "action": "notice",
+      "message": "Check every critical and sensitive path against .agents/merge-policy.json and verify maintainer access."
+    },
+    {
+      "id": "receiver-integrity",
+      "glob": "packages/shared/src/modules/receiver/**",
+      "action": "notice",
+      "message": "Preserve envelope authentication and pairing expiry. Check rejection of tampered captures and unsigned acknowledgements."
+    },
+    {
+      "id": "runtime-skills",
+      "glob": "packages/extension/src/skills/**",
+      "action": "notice",
+      "message": "These are product skills. Edit coding guidance under .claude/skills instead. For a product change, verify its schema and eval fixtures."
+    }
+  ]
+}

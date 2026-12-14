@@ -1,0 +1,29 @@
+#!/bin/sh
+# Coop session presets. Arguments after the name go to Codex unchanged.
+set -eu
+
+case "${1:-}" in
+  quick)
+    shift
+    set -- -c 'model_reasoning_effort="low"' "$@"
+    ;;
+  migrate)
+    shift
+    set -- -c 'model_reasoning_effort="high"' \
+      --sandbox workspace-write --ask-for-approval on-request "$@"
+    ;;
+  review|research|triage)
+    effort=high
+    if [ "$1" = triage ]; then effort=low; fi
+    shift
+    set -- -c "model_reasoning_effort=\"$effort\"" \
+      --sandbox read-only --ask-for-approval on-request "$@"
+    ;;
+  *)
+    echo "Usage: ./.codex/run-profile quick|migrate|review|research|triage [codex arguments...]" >&2
+    exit 2
+    ;;
+esac
+
+cd "$(dirname "$0")/.."
+exec codex "$@"

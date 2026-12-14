@@ -13,7 +13,7 @@
 Must trace the full path through multiple packages:
 
 1. **Extension (capture)**: Background service worker detects tabs, creates TabCandidate entries in Dexie
-2. **Shared/agent (refine)**: Agent pipeline runs 16-skill observation on candidates, produces CoopInterpretation
+2. **Shared/agent (refine)**: Agent pipeline runs runtime skill observation on candidates, produces CoopInterpretation
 3. **Extension/Popup + Chickens (review)**: User reviews candidates/drafts, decides what to push
 4. **Shared/coop (publish)**: Explicit push creates Artifact in shared Yjs document
 5. **Shared/storage + sync (sync)**: Artifact syncs to peers via y-webrtc, persisted to Dexie

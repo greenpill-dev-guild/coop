@@ -335,5 +335,5 @@ Anti-patterns for TDD bugfix:
 
 ## Related Skills
 
-- `error-handling-patterns` — Error categorization and handling strategies
+- [Error handling](../react/error-handling.md) for Error categorization and handling strategies
 - `testing` — Writing regression tests after fixing bugs

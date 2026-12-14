@@ -28,8 +28,8 @@ Code review workflow: request reviews, perform 6-pass analysis, process feedback
 | `/review --mode verify_only --scope cross-package` | Cross-package verification pass |
 | `/review --mode apply_fixes` | Explicit review-and-fix pass |
 | `/review --mode post_agent` | Post-agent regression review (mandatory after parallel agent runs) |
-| After implementation | Request review |
-| PR feedback received | Process and respond |
+| After implementation | Prepare a review summary in chat |
+| PR feedback received | Assess it and draft the response. Post only when asked. |
 
 ## Scope Confirmation
 
@@ -302,25 +302,27 @@ Do NOT commit until the verdict is `COMMIT`.
 | Medium | should-fix |
 | Low | nice-to-have |
 
-### Post to GitHub
+### Post to GitHub only with explicit authorization
 
 ```bash
 gh pr comment [PR_NUMBER] --body "[review content]"
 ```
 
-Only post when PR context exists. For working-copy reviews, return findings in chat.
+Return findings in chat by default, including when a PR exists. Only post a comment when the user authorizes that comment.
 
 ---
 
 ## Part 3: Request Review
 
+Only create a PR when explicitly authorized. Verify the actual branch, remote and base. A review or repair request grants no push, PR, approval or merge permission.
+
 ```bash
 # Prepare
-git log main..HEAD --oneline
+git log "${verified_base:?verify the PR base first}..HEAD" --oneline
 bun run build && bun run test && bun lint
 
 # Create PR
-gh pr create --title "feat(scope): description" --body "..."
+gh pr create --draft --title "feat(scope): description" --body "..."
 ```
 
 ---

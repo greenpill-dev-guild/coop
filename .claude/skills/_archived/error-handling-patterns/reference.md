@@ -3,14 +3,16 @@ name: error-handling-patterns
 user-invocable: false
 description: Robust error handling strategies for graceful failures and debugging. Use for error handling implementations, error flow debugging, error boundaries, retry mechanisms, and user-friendly error messages.
 version: "1.0.0"
-status: active
+status: archived
 packages: ["shared", "app", "extension"]
 dependencies: []
 last_updated: "2026-03-12"
 last_verified: "2026-03-12"
 ---
 
-# Error Handling Patterns
+# Archived error handling patterns
+
+Use the [active React error handling guide](../../react/error-handling.md).
 
 Build resilient applications with robust error handling that gracefully handles failures.
 
