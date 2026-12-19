@@ -1,13 +1,19 @@
 {
   "version": 1,
-  "mergeMethod": "squash",
+  "mergeMethod": "merge",
   "autoMerge": false,
   "deleteBranchOnMerge": false,
+  "integrationBranch": "develop",
   "adminBypass": false,
   "requiredChecks": ["Quick Validation", "Unit Coverage", "Build", "Core Loop E2E"],
+  "release": {
+    "about": "develop is the integration branch: pull requests target it and merge there by tier without asking (afo's decision of 18 Dec 2026), and a merge into develop deploys nothing to production. main is production: a push to main deploys the API to Fly.io when packages/api changed, publishes the builder-latest prerelease once CI passes, and is what Vercel serves. Manual runs of deploy-api.yml and release-extension.yml refuse any commit that is not on main. GitHub runs publish-builder-release.yml from develop's copy of the file, so a change to it takes effect on the next push to main, before it is promoted. Three things wait for afo: a merge into main or a release branch, a pull request that changes .agents/merge-policy.json or .agents/policy.json, and a pull request an unattended run opened. He releases by promoting develop into main. Auto-merge stays off, as .agents/policy.json enforces: an agent merges by hand on the reviewed head. Merge commits, not squash: a squashed promotion would leave main and develop with different histories after every release.",
+    "approvalAt": ["main", "release/*"],
+    "requiredChecks": ["Quick Validation", "Unit Coverage", "Build", "Core Loop E2E"]
+  },
   "tiers": {
     "critical": {
-      "about": "Trust boundaries for capture, pairing, publication, archive, identity, signing, extension runtime and delivery. Escalate privacy, authentication and signing changes to critical on any path. Prove success and rejection with fixtures and name the mock or live mode.",
+      "about": "Trust boundaries for capture, pairing, publication, archive, identity, signing, extension runtime and delivery. Escalate privacy, authentication and signing changes to critical on any path. Prove success and rejection with fixtures and name the mock or live mode. Merges into develop only after a fresh agent's adversarial review of the head is addressed.",
       "paths": [
         ".agents/policy.json",
         ".agents/merge-policy.json",

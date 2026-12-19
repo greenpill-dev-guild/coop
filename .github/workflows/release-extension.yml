@@ -27,6 +27,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      # A manual run starts on the default branch, `develop`, and a new tag can point there too.
+      - name: Require a commit that is on main
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$(git rev-parse --short HEAD) is not on main. Extension releases come from main only."
+            exit 1
+          fi
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: "1.3.10"
