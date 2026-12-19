@@ -49,7 +49,7 @@ Group features by lifecycle stage:
 
 | Stage | Criteria |
 |-------|----------|
-| **Shipped** | All lanes `done`, merged to main |
+| **Shipped** | All lanes `done`, merged to develop |
 | **In Progress** | At least one lane `in_progress` or `done` with others remaining |
 | **Ready** | All lanes `todo` or `ready`, no blockers |
 | **Planned** | Has spec but lanes not started |
