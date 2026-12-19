@@ -28,10 +28,10 @@ jobs:
           fetch-depth: 0
 
       # A manual run starts on the default branch, `develop`, and a new tag can point there too.
-      - name: Require a commit that is on main or a release branch
+      - name: Require a commit that is on main
         run: |
-          if [ -z "$(git branch --remotes --contains HEAD --list 'origin/main' 'origin/release/*')" ]; then
-            echo "::error::$(git rev-parse --short HEAD) is not on main or a release branch. Extension releases come from those only."
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::$(git rev-parse --short HEAD) is not on main. Extension releases come from main only."
             exit 1
           fi
 
