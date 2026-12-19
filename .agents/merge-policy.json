@@ -1,10 +1,16 @@
 {
   "version": 1,
-  "mergeMethod": "squash",
-  "autoMerge": false,
+  "mergeMethod": "merge",
+  "autoMerge": true,
   "deleteBranchOnMerge": false,
+  "integrationBranch": "develop",
   "adminBypass": false,
   "requiredChecks": ["Quick Validation", "Unit Coverage", "Build", "Core Loop E2E"],
+  "release": {
+    "about": "develop is the integration branch: pull requests target it and merge there by tier without asking (afo's decision of 18 Dec 2026), and a merge into develop deploys nothing to production. main is production: a push to main deploys the API to Fly.io when packages/api changed, publishes the builder-latest prerelease once CI passes, and is what Vercel serves. A merge into main or a release branch waits for afo, who releases by promoting develop into main. Merge commits, not squash: a squashed promotion would leave main and develop with different histories after every release.",
+    "approvalAt": ["main", "release/*"],
+    "requiredChecks": ["Quick Validation", "Unit Coverage", "Build", "Core Loop E2E"]
+  },
   "tiers": {
     "critical": {
       "about": "Trust boundaries for capture, pairing, publication, archive, identity, signing, extension runtime and delivery. Escalate privacy, authentication and signing changes to critical on any path. Prove success and rejection with fixtures and name the mock or live mode.",
@@ -96,13 +102,13 @@
         "docs/package.json"
       ],
       "requireCodeOwnerReview": false,
-      "autoMerge": false
+      "autoMerge": true
     },
     "routine": {
       "about": "Other changes. Check affected references, commands or content and cite the result.",
       "paths": ["**"],
       "requireCodeOwnerReview": false,
-      "autoMerge": false
+      "autoMerge": true
     }
   }
 }

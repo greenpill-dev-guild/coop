@@ -20,7 +20,7 @@ on:
       - ".codex/**"
       - ".claude/**"
   push:
-    branches: [main, release/*]
+    branches: [main, develop, release/*]
     paths:
       - "package.json"
       - "**/package.json"

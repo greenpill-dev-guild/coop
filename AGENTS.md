@@ -191,7 +191,7 @@ Before compaction or a long handoff, record the task, progress, paths changed, v
 
 ## Git Workflow
 
-**Branches**: `type/description` (e.g., `feature/receiver-pwa`, `fix/sync-race`)
+**Branches**: `type/description` (e.g., `feature/receiver-pwa`, `fix/sync-race`), cut from `origin/develop`. `develop` is the integration branch and `main` is production.
 
 ### Planning OS
 
@@ -263,9 +263,9 @@ Automation entrypoints:
 
 ### Pull request proof
 
-For `main`, record the highest matching tier in [the local merge policy](.agents/merge-policy.json). Treat privacy, authentication and signing changes as critical regardless of path. Check the four listed jobs at the current head, plus Supply Chain Guardrails when selected by path. Report extension and app evidence separately. A successful CI run after a push to `main` can publish a builder prerelease. API changes can trigger the Fly.io workflow.
+For `develop`, record the highest matching tier in [the local merge policy](.agents/merge-policy.json). Treat privacy, authentication and signing changes as critical regardless of path. Check the four listed jobs at the current head, plus Supply Chain Guardrails when selected by path. Report extension and app evidence separately. A successful CI run after a push to `main` can publish a builder prerelease. API changes can trigger the Fly.io workflow.
 
-Use squash for an authorized merge. Keep auto-merge and branch deletion off. [CODEOWNERS](.github/CODEOWNERS) routes review. The tier and proof expectations are local policy, separate from GitHub’s active rules. [Repository guard rules](.agents/policy.json) require the shared local hooks. A notice does not block an edit.
+A pull request into `develop` merges without further authorization once its tier's proof holds on the current head, the listed jobs are green and every review thread is answered. A critical change also needs a fresh agent's adversarial review first, addressed before the merge, and never uses auto-merge. Three things wait for afo: a merge into `main` or a release branch, a pull request that changes `.agents/merge-policy.json` or `.agents/policy.json`, and a pull request an unattended run opened. He releases by promoting `develop` into `main`. Use merge commits, and keep branch deletion off. [CODEOWNERS](.github/CODEOWNERS) routes review. The tier and proof expectations are local policy, separate from GitHub’s active rules. [Repository guard rules](.agents/policy.json) require the shared local hooks. A notice does not block an edit.
 
 ## Domain Knowledge
 
